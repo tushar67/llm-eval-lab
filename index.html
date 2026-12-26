@@ -4,20 +4,34 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LLM Evaluation Lab</title>
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="app.js"></script>
+  <link rel="canonical" href="https://www.tushardata.me/lab/llm-eval">
+  <link rel="stylesheet" href="https://eval.tushardata.me/style.css">
+  <script type="module" src="https://eval.tushardata.me/app.js"></script>
 </head>
 <body>
-  <header class="top"><div class="shell nav">
-    <a class="brand" href="#overview"><span aria-hidden="true">▥</span> Eval Lab</a>
-    <nav aria-label="Project"><a href="#results">Results</a><a href="#training">Training examples</a></nav>
-  </div></header>
-  <main class="shell">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="shell nav">
+      <a class="brand" href="https://www.tushardata.me/" aria-label="Tushar Sinha home"><span aria-hidden="true">TS</span> Tushar Sinha</a>
+      <nav aria-label="Main navigation">
+        <a href="https://www.tushardata.me/work">Work</a>
+        <a class="active" href="https://www.tushardata.me/lab">Data Lab</a>
+        <a href="https://www.tushardata.me/blog">Milan Data Brief</a>
+        <a href="https://www.tushardata.me/about">About</a>
+        <a href="https://www.tushardata.me/contact">Contact</a>
+      </nav>
+      <a class="source" href="https://github.com/tushar67/llm-eval-lab">GitHub</a>
+    </div>
+  </header>
+  <main class="shell" id="main">
     <section class="hero" id="overview">
-      <p class="eyebrow">PYTHON · MODEL EVALUATION</p>
-      <h1>LLM Evaluation Lab</h1>
-      <p>Compare two models on the same pandas tasks, find the failures hidden by aggregate scores, and turn one regression into training data.</p>
-      <div class="actions"><a class="button primary" href="#results">Explore results ↓</a><a class="button" href="sample.csv" download>Download sample CSV</a></div>
+      <a class="back" href="https://www.tushardata.me/lab">← Data Lab</a>
+      <p class="eyebrow">INTERACTIVE EXPERIMENTS / MODEL EVALUATION</p>
+      <div class="hero-intro">
+        <h1>LLM Evaluation Lab<span aria-hidden="true">.</span></h1>
+        <p>Compare two models on the same pandas tasks, see which prompts regressed, and turn one failure into training data.</p>
+      </div>
+      <div class="actions"><a class="button primary" href="#results">Explore results ↓</a><a class="button" href="https://eval.tushardata.me/sample.csv" download>Sample CSV</a></div>
     </section>
     <section id="results" aria-labelledby="results-title">
       <div class="section-head"><div><p class="eyebrow">PAIRED COMPARISON</p><h2 id="results-title">Model performance</h2></div><p id="coverage" class="muted" role="status">Loading synthetic results…</p></div>
@@ -43,10 +57,10 @@
       <p>Compute average total revenue per customer, including customers with zero orders. The fixture has three customers with totals of 20, 10, and 0.</p>
       <details open><summary>SFT · Target response</summary><pre><code>revenue_by_customer = orders.groupby("customer_id")["revenue"].sum()
 customer_totals = customers["customer_id"].map(revenue_by_customer).fillna(0)
-average_revenue = customer_totals.mean()</code></pre><p>Mapping onto the customer table keeps all three customers in the denominator. The expected average is <strong>10.0</strong>.</p><a href="sft.json" download>Download SFT example</a></details>
-      <details><summary>RLHF · Preference pair and rationale</summary><p><strong>Chosen response.</strong> The SFT answer above includes every customer.</p><pre><code>average_revenue = orders.groupby("customer_id")["revenue"].sum().mean()</code></pre><p><strong>Rejected response.</strong> This shortcut drops the customer with no orders and returns <strong>15.0</strong>, overstating average revenue per customer.</p><a href="preference.json" download>Download preference record</a></details>
+average_revenue = customer_totals.mean()</code></pre><p>Mapping onto the customer table keeps all three customers in the denominator. The expected average is <strong>10.0</strong>.</p><a href="https://eval.tushardata.me/sft.json" download>Download SFT example</a></details>
+      <details><summary>RLHF · Preference pair and rationale</summary><p><strong>Chosen response.</strong> The SFT answer above includes every customer.</p><pre><code>average_revenue = orders.groupby("customer_id")["revenue"].sum().mean()</code></pre><p><strong>Rejected response.</strong> This shortcut drops the customer with no orders and returns <strong>15.0</strong>, overstating average revenue per customer.</p><a href="https://eval.tushardata.me/preference.json" download>Download preference record</a></details>
     </section>
   </main>
-  <footer class="shell"><span>Synthetic evaluation data</span><a href="analyze.py" download>Download pandas analysis</a></footer>
+  <footer class="shell"><a href="https://www.tushardata.me/">Tushar Sinha · Milano</a><span>Synthetic evaluation data</span><a href="https://eval.tushardata.me/analyze.py" download>Download pandas analysis</a></footer>
 </body>
 </html>
