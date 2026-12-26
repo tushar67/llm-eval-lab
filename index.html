@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LLM Evaluation Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="top"><div class="shell nav">
+    <a class="brand" href="#overview"><span aria-hidden="true">▥</span> Eval Lab</a>
+    <nav aria-label="Project"><a href="#results">Results</a><a href="#training">Training examples</a></nav>
+  </div></header>
+  <main class="shell">
+    <section class="hero" id="overview">
+      <p class="eyebrow">PYTHON · MODEL EVALUATION</p>
+      <h1>LLM Evaluation Lab</h1>
+      <p>Compare two models on the same pandas tasks, find the failures hidden by aggregate scores, and turn one regression into training data.</p>
+      <div class="actions"><a class="button primary" href="#results">Explore results ↓</a><a class="button" href="sample.csv" download>Download sample CSV</a></div>
+    </section>
+    <section id="results" aria-labelledby="results-title">
+      <div class="section-head"><div><p class="eyebrow">PAIRED COMPARISON</p><h2 id="results-title">Model performance</h2></div><p id="coverage" class="muted" role="status">Loading synthetic results…</p></div>
+      <div class="cards">
+        <article class="card"><h3>Baseline pass rate</h3><strong id="baseline-rate">—</strong><p id="baseline-count"></p></article>
+        <article class="card"><h3>Candidate pass rate</h3><strong id="candidate-rate">—</strong><p id="candidate-count"></p></article>
+        <article class="card"><h3>Net change</h3><strong id="delta">—</strong><p id="changes"></p></article>
+      </div>
+      <div class="panel">
+        <div class="section-head"><div><h3>Prompt outcomes</h3><p class="muted">Every row shows how both models scored on one prompt.</p></div>
+        <label>Filter by outcome <select id="filter"><option value="all">All prompts</option><option value="Improvement">Improvements</option><option value="Regression">Regressions</option><option value="Unmatched">Unmatched</option><option value="Same">Same result</option></select></label></div>
+        <div class="table-wrap"><table><thead><tr><th scope="col">Prompt</th><th scope="col">Category</th><th scope="col">Baseline</th><th scope="col">Candidate</th><th scope="col">Outcome</th></tr></thead><tbody id="rows"></tbody></table></div>
+      </div>
+      <div class="panel">
+        <h3>Pass rate by category</h3>
+        <p class="muted">Only shared prompts contribute to these rates.</p>
+        <div class="table-wrap"><table><thead><tr><th scope="col">Category</th><th scope="col">Shared prompts</th><th scope="col">Baseline</th><th scope="col">Candidate</th></tr></thead><tbody id="categories"></tbody></table></div>
+      </div>
+      <aside class="callout"><strong>The join rate stayed at 50%.</strong> The candidate fixed one join task and broke another. The prompt-level results show which failure to investigate.</aside>
+    </section>
+    <section id="training" aria-labelledby="training-title">
+      <div class="section-head"><div><p class="eyebrow">PROMPT P03</p><h2 id="training-title">From regression to training data</h2></div></div>
+      <p>Compute average total revenue per customer, including customers with zero orders. The fixture has three customers with totals of 20, 10, and 0.</p>
+      <details open><summary>SFT · Target response</summary><pre><code>revenue_by_customer = orders.groupby("customer_id")["revenue"].sum()
+customer_totals = customers["customer_id"].map(revenue_by_customer).fillna(0)
+average_revenue = customer_totals.mean()</code></pre><p>Mapping onto the customer table keeps all three customers in the denominator. The expected average is <strong>10.0</strong>.</p><a href="sft.json" download>Download SFT example</a></details>
+      <details><summary>RLHF · Preference pair and rationale</summary><p><strong>Chosen response.</strong> The SFT answer above includes every customer.</p><pre><code>average_revenue = orders.groupby("customer_id")["revenue"].sum().mean()</code></pre><p><strong>Rejected response.</strong> This shortcut drops the customer with no orders and returns <strong>15.0</strong>, overstating average revenue per customer.</p><a href="preference.json" download>Download preference record</a></details>
+    </section>
+  </main>
+  <footer class="shell"><span>Synthetic evaluation data</span><a href="analyze.py" download>Download pandas analysis</a></footer>
+</body>
+</html>

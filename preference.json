@@ -1,0 +1,6 @@
+{
+  "prompt": "customers has one row per customer and a unique customer_id. orders has one row per order with customer_id and non-null revenue. Write pandas code to compute average total revenue per customer, including customers with no orders. Briefly explain the denominator.",
+  "chosen": "```python\nrevenue_by_customer = orders.groupby(\"customer_id\")[\"revenue\"].sum()\ncustomer_totals = customers[\"customer_id\"].map(revenue_by_customer).fillna(0)\naverage_revenue = customer_totals.mean()\n```\nMapping onto customers gives one value per customer, with zero for customers who placed no orders. The denominator is the total number of customers.",
+  "rejected": "```python\naverage_revenue = orders.groupby(\"customer_id\")[\"revenue\"].sum().mean()\n```\nGrouping the orders gives one revenue total per customer. Take the mean of those totals.",
+  "rationale": "The chosen response includes all customers. The rejected answer drops customers without orders and returns 15.0 instead of 10.0 on the example fixture."
+}

@@ -1,0 +1,12 @@
+prompt_id,category,model,passed
+p01,joins,baseline,0
+p01,joins,candidate,1
+p02,missing_values,baseline,0
+p02,missing_values,candidate,1
+p03,joins,baseline,1
+p03,joins,candidate,0
+p04,aggregation,baseline,1
+p04,aggregation,candidate,1
+p05,filtering,baseline,1
+p05,filtering,candidate,1
+p06,aggregation,baseline,0
