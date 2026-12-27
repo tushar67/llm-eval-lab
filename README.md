@@ -1,5 +1,7 @@
 # LLM Evaluation Lab
 
+**[Try the live Gradio demo on Hugging Face](https://huggingface.co/spaces/Tushar14/llm-evaluation-lab)** — interactive paired scoring and optional ZeroGPU bootstrap uncertainty. The demo uses explicitly synthetic sample data; it does not call or train an LLM.
+
 A synthetic case study in paired LLM evaluation for pandas tasks. Explore model pass rates and prompt-level differences, then inspect an SFT demonstration and an RLHF preference record derived from a join regression.
 
 ## Run locally
